@@ -15,7 +15,6 @@ import { settings } from "@/constants/data";
 import { useGlobalContext } from "@/lib/GlobalProvider";
 import { logOut } from "@/lib/appwrite";
 import { router } from "expo-router";
-import queryClient from "react-query";
 
 interface SettingsItemProps {
   icon: any;

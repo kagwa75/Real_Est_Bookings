@@ -18,7 +18,7 @@ import { Redirect } from "expo-router";
 const signin = () => {
   const { refetch, loading, isLogged } = useGlobalContext();
 
-  if (!loading && isLogged) return <Redirect href="/" />;
+  if (!loading && isLogged) return <Redirect href="/(root)/(tabs)" />;
 
   const handleLogin = async () => {
     const result = await login();

@@ -1,11 +1,10 @@
 import { useEffect } from "react";
-import { Stack } from "expo-router";
+import { router, Stack } from "expo-router";
 import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
 
 import "./global.css";
-import GlobalProvider from "@/lib/GlobalProvider";
-
+import GlobalProvider, { useGlobalContext } from "@/lib/GlobalProvider";
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
     "Rubik-Bold": require("../assets/fonts/Rubik-Bold.ttf"),
@@ -28,7 +27,27 @@ export default function RootLayout() {
 
   return (
     <GlobalProvider>
-      <Stack screenOptions={{ headerShown: false }} />
+      <Layout />
     </GlobalProvider>
   );
 }
+const Layout = () => {
+  const { user,loading} = useGlobalContext();
+
+  useEffect(() => {
+    if(loading) return;
+    if (!user) {
+      router.replace("/sign-in");
+    } else {
+      router.replace("/(root)/(tabs)");
+    }
+  }, [user]);
+
+  return (
+    <Stack
+      screenOptions={{
+        headerShown: false,
+      }}
+    />
+  );
+};

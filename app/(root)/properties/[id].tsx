@@ -104,15 +104,15 @@ useEffect(() => {
     setLoading(true);
     try {
       const bookingData: BookingData = {
-        propertyName: property.name,
-        propertyId: property.$id,
+        propertyName: property?.name,
+        propertyId: property?.$id,
         userId: user.$id,
-        agentId: property.agents.$id,
-        price: property.price,
+        agentId: property?.agents?.$id,
+        price: property?.price,
         status: "pending",
         startDate: new Date().toISOString(),
         endDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
-        image: property.image,
+        image: property?.image,
         agentEmail: property?.agents?.email,
         cancelledAt:new Date().toISOString(),
       };
@@ -277,7 +277,7 @@ const handleCall = async () => {
             <View className="flex-row items-center bg-primary-100 px-3 py-1 rounded-full">
               <Image source={icons.star} className="size-4 mr-1" />
               <Text className="font-rubik-medium text-gray-900">
-                {property?.ratings} ({property?.review.length})
+                {property?.ratings} ({property?.review?.length})
               </Text>
             </View>
           </View>

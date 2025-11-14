@@ -9,12 +9,18 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.jameshub.realest",
+      "runtimeVersion": "1.0.0"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/icon.png",
         "backgroundColor": "#ffffff"
+      },
+      "package": "com.jameshub.realest",
+      "runtimeVersion": {
+        "policy": "appVersion"
       }
     },
     "web": {
@@ -57,6 +63,9 @@
       "eas": {
         "projectId": "a39fde1f-f915-4d5d-b5f7-c4518a5caeb9"
       }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/a39fde1f-f915-4d5d-b5f7-c4518a5caeb9"
     }
   }
 }

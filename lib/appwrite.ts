@@ -36,9 +36,9 @@ export const databases = new Databases(client);
 
 export async function login() {
   try {
-    const redirectURI = Linking.createURL("/");
+    const redirectURI = "myapp://";
     const response = await account.createOAuth2Token(OAuthProvider.Google, redirectURI);
-
+    console.log('Redirect URI:', redirectURI);
     if (!response) {
       throw new Error('Failed to initiate login');
     }
